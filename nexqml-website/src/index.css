@@ -251,12 +251,48 @@ section::before {
 }
 
 .hero-section {
+  position: relative;
   min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.72fr);
   align-items: center;
   gap: clamp(36px, 6vw, 92px);
   padding-top: 120px;
+}
+
+.hero-backed {
+  position: absolute;
+  top: 96px;
+  right: clamp(18px, 6vw, 6%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(700px, 54vw);
+  color: var(--dim);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-backed span {
+  white-space: nowrap;
+}
+
+.hero-backed-logo {
+  display: block;
+  height: 42px;
+  width: auto;
+  max-width: 320px;
+  border: 1px solid rgba(103, 226, 208, 0.2);
+  background: rgba(8, 13, 22, 0.72);
+  padding: 9px 13px;
+  object-fit: contain;
+}
+
+.hero-backed-logo.adoption {
+  height: 40px;
 }
 
 .hero-section::before,
@@ -1118,6 +1154,16 @@ section::before {
     padding-top: 104px;
   }
 
+  .hero-backed {
+    position: static;
+    grid-column: 1;
+    justify-self: start;
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin-top: -22px;
+    margin-bottom: 6px;
+   }
+
   .hero-section h1 {
     max-width: 12ch;
     font-size: clamp(2.7rem, 9.5vw, 4.4rem);
@@ -1220,7 +1266,18 @@ section::before {
 
   .hero-section {
     gap: 34px;
-    padding-top: 92px !important;
+    padding-top: 84px !important;
+  }
+
+  .hero-backed {
+    gap: 7px;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-backed strong {
+    font-size: 0.56rem;
+    padding: 7px 9px;
   }
 
   .hero-kicker {

@@ -9,6 +9,24 @@ const metrics = [
 export default function Hero() {
   return (
     <section className="hero-section">
+      <div className="hero-backed fade-up">
+        <span>Backed by</span>
+        <a href="https://www.microsoft.com/en-us/startups" target="_blank" rel="noreferrer" aria-label="Microsoft for Startups">
+          <img
+            className="hero-backed-logo microsoft"
+            src="/Microsoft_for_Startups_logo.png"
+            alt="Microsoft for Startups"
+          />
+        </a>
+        <a href="https://www.adaptionlabs.ai/" target="_blank" rel="noreferrer" aria-label="Adaption Labs">
+          <img
+            className="hero-backed-logo adoption"
+            src="/adaption_labs_logo.jpeg"
+            alt="Adoption Labs"
+          />
+        </a>
+      </div>
+
       <div className="hero-copy fade-up">
         <BrandLogo width={230} maxHeight={150} href="#" />
         <p className="hero-kicker">Independent research studio for ML and quantum systems</p>
