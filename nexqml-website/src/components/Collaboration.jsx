@@ -6,6 +6,8 @@ const who = [
   'Industry teams',
 ]
 
+const joinFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSeEJKV4NzJUWE1S7rWZYpkThA7dmXeH2Xe_8a-vweetfpFckw/viewform?usp=header'
+
 export default function Collaboration() {
   return (
     <section id="collaborate" className="collab-section">
@@ -17,7 +19,7 @@ export default function Collaboration() {
             NexQML is open to collaborators who want to design experiments, build tools, and publish work
             that can survive close reading.
           </p>
-          <a href="#contact" className="btn-primary">Start a thread</a>
+          <a href={joinFormUrl} className="btn-primary" target="_blank" rel="noreferrer">Join us</a>
         </div>
 
         <div className="collab-list">

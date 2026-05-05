@@ -454,16 +454,16 @@ section::before {
 .focus-map {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
 
 .focus-card {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 22px;
+  grid-template-columns: minmax(108px, 0.28fr) 1fr;
+  gap: 18px;
   border: 1px solid var(--line);
   background: rgba(8, 13, 22, 0.62);
-  padding: 24px;
+  padding: 18px;
   min-width: 0;
 }
 
@@ -472,15 +472,273 @@ section::before {
   transform: translateY(28px);
 }
 
-.focus-code {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
+.focus-visual {
+  position: relative;
+  min-height: 116px;
+  overflow: hidden;
   border: 1px solid rgba(255, 111, 97, 0.42);
+  background:
+    radial-gradient(circle at 70% 24%, rgba(103, 226, 208, 0.22), transparent 28%),
+    linear-gradient(135deg, rgba(255, 111, 97, 0.14), rgba(103, 226, 208, 0.055));
+}
+
+.focus-visual::before,
+.focus-visual::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(243, 241, 232, 0.09);
+}
+
+.focus-visual::after {
+  inset: auto -20% -38% 12%;
+  height: 72%;
+  border-color: rgba(103, 226, 208, 0.16);
+  border-radius: 50%;
+}
+
+.focus-code {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
   color: var(--coral);
   font-family: 'DM Mono', monospace;
   font-size: 0.78rem;
-  background: rgba(255, 111, 97, 0.055);
+  letter-spacing: 0.08em;
+}
+
+.visual-line,
+.visual-dot {
+  position: absolute;
+  z-index: 1;
+  display: block;
+}
+
+.visual-line {
+  height: 1px;
+  transform-origin: left;
+  background: linear-gradient(90deg, rgba(103, 226, 208, 0), rgba(103, 226, 208, 0.68), rgba(255, 111, 97, 0));
+}
+
+.visual-line.one {
+  left: 16%;
+  right: 12%;
+  top: 58%;
+  transform: rotate(-18deg);
+}
+
+.visual-line.two {
+  left: 26%;
+  right: 8%;
+  top: 42%;
+  transform: rotate(25deg);
+}
+
+.visual-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(243, 241, 232, 0.18);
+  background: var(--coral);
+  box-shadow: 0 0 24px rgba(255, 111, 97, 0.32);
+}
+
+.visual-dot.one {
+  left: 34%;
+  top: 34%;
+}
+
+.visual-dot.two {
+  right: 22%;
+  top: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 24px rgba(103, 226, 208, 0.32);
+}
+
+.visual-dot.three {
+  left: 52%;
+  bottom: 18%;
+  width: 7px;
+  height: 7px;
+}
+
+.focus-visual.ml {
+  background:
+    radial-gradient(circle at 58% 42%, rgba(114, 167, 255, 0.28), transparent 22%),
+    linear-gradient(135deg, rgba(103, 226, 208, 0.16), rgba(255, 111, 97, 0.08));
+}
+
+.focus-visual.ml::before {
+  background-image:
+    linear-gradient(rgba(243, 241, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 241, 232, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.focus-visual.ml .visual-line.one {
+  left: 18%;
+  right: 18%;
+  top: 66%;
+  transform: rotate(-28deg);
+}
+
+.focus-visual.ml .visual-line.two {
+  left: 22%;
+  right: 12%;
+  top: 38%;
+  transform: rotate(20deg);
+}
+
+.focus-visual.ml .visual-dot.one {
+  left: 30%;
+  top: 52%;
+}
+
+.focus-visual.ml .visual-dot.two {
+  right: 26%;
+  top: 30%;
+}
+
+.focus-visual.ml .visual-dot.three {
+  left: 62%;
+  bottom: 18%;
+}
+
+.focus-visual.qc {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 201, 107, 0.22), transparent 16%),
+    conic-gradient(from 30deg at 50% 50%, rgba(103, 226, 208, 0), rgba(103, 226, 208, 0.2), rgba(255, 111, 97, 0), rgba(114, 167, 255, 0.2), rgba(103, 226, 208, 0)),
+    rgba(8, 13, 22, 0.8);
+}
+
+.focus-visual.qc::before {
+  inset: 24px;
+  border-color: rgba(103, 226, 208, 0.24);
+  border-radius: 50%;
+}
+
+.focus-visual.qc::after {
+  inset: 36px 18px;
+  height: auto;
+  border-color: rgba(255, 201, 107, 0.22);
+  border-radius: 50%;
+  transform: rotate(58deg);
+}
+
+.focus-visual.qc .visual-line {
+  display: none;
+}
+
+.focus-visual.qc .visual-dot.one {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  background: var(--amber);
+}
+
+.focus-visual.qc .visual-dot.two {
+  right: 17%;
+  top: 27%;
+}
+
+.focus-visual.qc .visual-dot.three {
+  left: 18%;
+  bottom: 20%;
+}
+
+.focus-visual.qml {
+  background:
+    linear-gradient(135deg, rgba(255, 111, 97, 0.11), rgba(103, 226, 208, 0.13)),
+    repeating-linear-gradient(45deg, rgba(243, 241, 232, 0.04) 0 1px, transparent 1px 14px);
+}
+
+.focus-visual.qml .visual-line.one,
+.focus-visual.qml .visual-line.two {
+  background: linear-gradient(90deg, rgba(255, 111, 97, 0), rgba(255, 201, 107, 0.7), rgba(103, 226, 208, 0));
+}
+
+.focus-visual.qml::before {
+  inset: 18px 28px;
+  border-color: rgba(255, 201, 107, 0.18);
+  transform: skewX(-14deg);
+}
+
+.focus-visual.qml::after {
+  inset: 42px 14px auto 18px;
+  height: 24px;
+  border: 0;
+  border-top: 1px solid rgba(103, 226, 208, 0.34);
+  border-bottom: 1px solid rgba(255, 111, 97, 0.28);
+  border-radius: 0;
+}
+
+.focus-visual.qml .visual-line.one {
+  left: 12%;
+  right: 14%;
+  top: 72%;
+  transform: rotate(0);
+}
+
+.focus-visual.qml .visual-line.two {
+  left: 28%;
+  right: 16%;
+  top: 32%;
+  transform: rotate(0);
+}
+
+.focus-visual.qml .visual-dot.one {
+  left: 18%;
+  top: 30%;
+}
+
+.focus-visual.qml .visual-dot.two {
+  right: 18%;
+  top: 64%;
+}
+
+.focus-visual.ap {
+  background:
+    radial-gradient(circle at 22% 76%, rgba(255, 201, 107, 0.2), transparent 24%),
+    linear-gradient(160deg, rgba(114, 167, 255, 0.16), rgba(255, 111, 97, 0.08));
+}
+
+.focus-visual.ap::before {
+  clip-path: polygon(8% 22%, 58% 10%, 92% 42%, 72% 88%, 20% 78%);
+  background: rgba(243, 241, 232, 0.04);
+}
+
+.focus-visual.ap::after {
+  inset: auto 16px 16px 34%;
+  height: 46px;
+  border-radius: 0;
+  border-color: rgba(114, 167, 255, 0.2);
+}
+
+.focus-visual.ap .visual-line.one {
+  left: 18%;
+  right: 20%;
+  top: 72%;
+  transform: rotate(-8deg);
+}
+
+.focus-visual.ap .visual-line.two {
+  left: 46%;
+  right: 18%;
+  top: 35%;
+  transform: rotate(90deg);
+}
+
+.focus-visual.ap .visual-dot.one {
+  left: 22%;
+  top: 66%;
+  background: var(--amber);
+}
+
+.focus-visual.ap .visual-dot.two {
+  right: 20%;
+  top: 26%;
 }
 
 .tag-row {
@@ -495,7 +753,10 @@ section::before {
 }
 
 .contact-layout {
-  max-width: 760px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(280px, 0.58fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
 }
 
 .contact-section .section-intro {
@@ -775,6 +1036,29 @@ section::before {
   color: var(--dim);
 }
 
+.join-card {
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(103, 226, 208, 0.055), rgba(243, 241, 232, 0.018)),
+    rgba(8, 13, 22, 0.7);
+  padding: clamp(24px, 3vw, 34px);
+  box-shadow: 12px 12px 0 rgba(103, 226, 208, 0.08);
+}
+
+.join-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.45rem, 2.4vw, 2.35rem);
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.join-card p:last-of-type {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  margin-bottom: 24px;
+}
+
 .site-footer {
   border-top: 1px solid var(--line) !important;
   background: rgba(6, 9, 16, 0.86) !important;
@@ -991,8 +1275,8 @@ section::before {
     padding: 22px;
   }
 
-  .focus-code {
-    width: 62px;
+  .focus-visual {
+    min-height: 128px;
   }
 
   .method-step,

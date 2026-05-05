@@ -3,6 +3,12 @@ import BrandLogo from './BrandLogo'
 const navLinks = ['Research', 'Focus Areas', 'Publications', 'Stack', 'Collaborate', 'Contact']
 const anchors = ['#research', '#focus', '#publications', '#stack', '#collaborate', '#contact']
 
+const socialLinks = {
+  'GitHub': 'https://github.com/NexQML-Labs',
+  'LinkedIn': '#',
+  'Twitter / X': '#'
+}
+
 export default function Footer() {
   return (
     <footer className="site-footer" style={{ background: '#030810', borderTop: '1px solid rgba(78,205,196,0.07)', padding: '64px 6% 32px' }}>
@@ -33,18 +39,18 @@ export default function Footer() {
           <p style={{ fontFamily: "'DM Mono'", fontSize: '0.6rem', color: '#4ecdc4', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 20 }}>Connect</p>
           <p style={{ fontSize: '0.82rem', color: '#3a5060', marginBottom: 16 }}>Bengaluru, India</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {['GitHub', 'LinkedIn', 'Twitter / X'].map(s => (
-              <a key={s} href="#" style={{ fontSize: '0.82rem', color: '#3a5060', textDecoration: 'none', transition: 'color 0.2s' }}
+            {Object.entries(socialLinks).map(([label, url]) => (
+              <a key={label} href={url} style={{ fontSize: '0.82rem', color: '#3a5060', textDecoration: 'none', transition: 'color 0.2s' }}
                 onMouseEnter={e => e.target.style.color = '#4ecdc4'}
                 onMouseLeave={e => e.target.style.color = '#3a5060'}
-              >↗ {s}</a>
+              >↗ {label}</a>
             ))}
           </div>
         </div>
       </div>
 
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: 24, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
-        <p style={{ fontFamily: "'DM Mono'", fontSize: '0.65rem', color: '#3a5060' }}>© 2025 NexQML Research Labs. All rights reserved.</p>
+        <p style={{ fontFamily: "'DM Mono'", fontSize: '0.65rem', color: '#3a5060' }}>© 2026 NexQML Research Labs. All rights reserved.</p>
         <p style={{ fontFamily: "'DM Mono'", fontSize: '0.65rem', color: '#3a5060', fontStyle: 'italic' }}>Built at the frontier of intelligence. ⚛</p>
       </div>
     </footer>
