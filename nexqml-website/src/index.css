@@ -487,12 +487,19 @@ section::before {
   margin-top: 16px;
 }
 
-.method-layout,
-.contact-layout {
+.method-layout {
   display: grid;
   grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1fr);
   gap: clamp(36px, 7vw, 92px);
   align-items: start;
+}
+
+.contact-layout {
+  max-width: 760px;
+}
+
+.contact-section .section-intro {
+  margin-bottom: 0;
 }
 
 .method-list {
@@ -768,44 +775,6 @@ section::before {
   color: var(--dim);
 }
 
-.contact-form {
-  display: grid;
-  gap: 14px;
-  border: 1px solid var(--line);
-  background: rgba(8, 13, 22, 0.72);
-  padding: clamp(20px, 3vw, 30px);
-}
-
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  width: 100%;
-  border: 1px solid rgba(243, 241, 232, 0.16);
-  border-radius: 0;
-  background: rgba(243, 241, 232, 0.045);
-  color: var(--ink);
-  font: inherit;
-  outline: none;
-  padding: 14px 15px;
-  min-width: 0;
-}
-
-.contact-form textarea {
-  resize: vertical;
-  min-height: 130px;
-}
-
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-  border-color: var(--cyan);
-}
-
-.contact-form button {
-  border-radius: 0;
-  cursor: pointer;
-}
-
 .site-footer {
   border-top: 1px solid var(--line) !important;
   background: rgba(6, 9, 16, 0.86) !important;
@@ -989,8 +958,7 @@ section::before {
   }
 
   .hero-actions .btn-primary,
-  .hero-actions .btn-outline,
-  .contact-form .btn-primary {
+  .hero-actions .btn-outline {
     width: 100%;
   }
 
@@ -1071,10 +1039,6 @@ section::before {
     line-height: 1.45;
   }
 
-  .contact-form {
-    padding: 20px;
-  }
-
   .contact-details a {
     overflow-wrap: anywhere;
   }
@@ -1134,7 +1098,6 @@ section::before {
   .mission-card,
   .activity-item,
   .stack-row,
-  .contact-form,
   .collab-panel {
     padding: 18px;
   }
